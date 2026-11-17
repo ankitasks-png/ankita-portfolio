@@ -1,6 +1,43 @@
 
 import { motion } from "motion/react";
 
+function getAuraFarmingDuration() {
+  const now = new Date();
+
+  const today = Date.UTC(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate()
+  );
+
+  const birthYear = 2006;
+  const birthMonth = 10; // November (0-indexed)
+  const birthDay = 7;
+
+  let years = now.getFullYear() - birthYear;
+
+  let lastBirthday = Date.UTC(
+    birthYear + years,
+    birthMonth,
+    birthDay
+  );
+
+  if (today < lastBirthday) {
+    years--;
+    lastBirthday = Date.UTC(
+      birthYear + years,
+      birthMonth,
+      birthDay
+    );
+  }
+
+  const days = Math.floor(
+    (today - lastBirthday) / (1000 * 60 * 60 * 24)
+  );
+
+  return `${years} years ${days} days`;
+}
+
 export default function About() {
   const technicalInterests = [
     "Software Development",
@@ -118,7 +155,7 @@ export default function About() {
                 color: "#f1dce8",
               }}
             >
-              A curious mind and AURA FARMING since 7th November , 2006 🔥
+              {`A curious mind and AURA FARMING for ${getAuraFarmingDuration()} 🔥`}
             </h2>
 
             <p
@@ -129,7 +166,7 @@ export default function About() {
                 fontSize: "16px",
               }}
             >
-              I'm Ankita, a Third Year  Computer Science and Engineering undergraduate
+              I'm Ankita, a Third Year Computer Science and Engineering undergraduate
               at PES University. I'm passionate about exploring different
               areas of technology, understanding complex problems, and
               turning ideas into meaningful software solutions.
